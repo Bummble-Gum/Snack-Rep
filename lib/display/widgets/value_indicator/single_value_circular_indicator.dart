@@ -53,17 +53,20 @@ class SingleValueCircularIndicator extends StatelessWidget {
             children: [
               Text(
                 '$value$valuePostfix',
-                style: Theme.of(context).primaryTextTheme.headlineMedium?.copyWith(color: textColor),
+                style: Theme.of(
+                  context,
+                ).primaryTextTheme.headlineMedium?.copyWith(color: textColor),
               ),
               Text(
                 description,
-                style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(color: textColor),
+                style: Theme.of(
+                  context,
+                ).primaryTextTheme.titleMedium?.copyWith(color: textColor),
               ),
             ],
-          )
+          ),
         ],
       ),
     );
   }
-
 }

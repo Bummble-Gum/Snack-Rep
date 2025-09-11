@@ -9,15 +9,11 @@ class DependencyInjection {
     _registerCubit();
   }
 
+  static void _registerDatabase() {}
 
-  static void _registerDatabase() {
-  }
+  static void _registerApis() {}
 
-  static void _registerApis() {
-  }
-
-  static void _registerRepositories() {
-  }
+  static void _registerRepositories() {}
 
   static void _registerCubit() {
     GetIt.I.registerSingleton<NavigationCubit>(NavigationCubit());

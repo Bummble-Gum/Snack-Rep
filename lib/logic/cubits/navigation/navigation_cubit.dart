@@ -6,8 +6,8 @@ part 'navigation_state.dart';
 
 /// [NavigationCubit] is responsible for managing main navigation-related state
 /// transitions in the application.
-class NavigationCubit extends Cubit<NavigationState>{
-  NavigationCubit() : super(NavigationInitState());
+class NavigationCubit extends Cubit<NavigationState> {
+  NavigationCubit() : super(const NavigationInitState());
 
   Future<void> reset() async {
     try {
@@ -15,7 +15,13 @@ class NavigationCubit extends Cubit<NavigationState>{
 
       emit(NavigationLoadedState(state.mainState.copyWith(page: Page.home)));
     } catch (error, stackTrace) {
-      emit(NavigationErrorState(state.mainState, error: error, stackTrace: stackTrace));
+      emit(
+        NavigationErrorState(
+          state.mainState,
+          error: error,
+          stackTrace: stackTrace,
+        ),
+      );
     }
   }
 
@@ -25,7 +31,13 @@ class NavigationCubit extends Cubit<NavigationState>{
 
       emit(NavigationLoadedState(state.mainState.copyWith(page: page)));
     } catch (error, stackTrace) {
-      emit(NavigationErrorState(state.mainState, error: error, stackTrace: stackTrace));
+      emit(
+        NavigationErrorState(
+          state.mainState,
+          error: error,
+          stackTrace: stackTrace,
+        ),
+      );
     }
   }
 }

@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 class Logger {
   final String name;
 
-  Logger({ required this.name });
+  Logger({required this.name});
 
   void logInfo(String message) {
     _log('[INFO] $name: $message');

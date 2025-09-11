@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
 
-void showErrorSnackBar(BuildContext context, String message, { int? secondsActive }) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    ErrorSnackBar.create(context, message, secondsActive)
-  );
+void showErrorSnackBar(
+  BuildContext context,
+  String message, {
+  int? secondsActive,
+}) {
+  ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(ErrorSnackBar.create(context, message, secondsActive));
 }
 
 class ErrorSnackBar {
-  static SnackBar create(BuildContext context, String message, int? secondsActive) {
+  static SnackBar create(
+    BuildContext context,
+    String message,
+    int? secondsActive,
+  ) {
     return SnackBar(
       content: SelectableText(
         message,

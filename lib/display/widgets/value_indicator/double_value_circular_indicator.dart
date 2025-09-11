@@ -20,7 +20,7 @@ class DoubleValueCircularIndicator extends StatelessWidget {
   final double size;
   final StrokeCap strokeCap;
   final double strokeWidth;
-  
+
   const DoubleValueCircularIndicator({
     super.key,
     required this.outerValue,
@@ -38,7 +38,7 @@ class DoubleValueCircularIndicator extends StatelessWidget {
     this.strokeCap = StrokeCap.round,
     this.strokeWidth = 12,
   });
-  
+
   @override
   Widget build(BuildContext context) {
     double outerProgress = (outerValue / outerMax).clamp(0.0, 1.0);
@@ -52,7 +52,12 @@ class DoubleValueCircularIndicator extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           _buildCircle(context, size - strokeWidth, outerProgress, outerColor),
-          _buildCircle(context, size - strokeWidth * 3, innerProgress, innerColor),
+          _buildCircle(
+            context,
+            size - strokeWidth * 3,
+            innerProgress,
+            innerColor,
+          ),
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -60,13 +65,18 @@ class DoubleValueCircularIndicator extends StatelessWidget {
               _buildValueEntry(context, '$outerValue', outerIcon, outerColor),
               _buildValueEntry(context, '$innerValue', innerIcon, innerColor),
             ],
-          )
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildCircle(BuildContext context, double circleSize, double progress, Color color) {
+  Widget _buildCircle(
+    BuildContext context,
+    double circleSize,
+    double progress,
+    Color color,
+  ) {
     return SizedBox(
       height: circleSize,
       width: circleSize,
@@ -83,22 +93,28 @@ class DoubleValueCircularIndicator extends StatelessWidget {
   Widget _buildTarget(BuildContext context, String target) {
     return Text(
       targetValue,
-      style: Theme.of(context).primaryTextTheme.headlineLarge?.copyWith(color: textColor),
+      style: Theme.of(
+        context,
+      ).primaryTextTheme.headlineLarge?.copyWith(color: textColor),
     );
   }
 
-  Widget _buildValueEntry(BuildContext context, String entry, IconData icon, Color color) {
+  Widget _buildValueEntry(
+    BuildContext context,
+    String entry,
+    IconData icon,
+    Color color,
+  ) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           entry,
-          style: Theme.of(context).primaryTextTheme.bodyLarge?.copyWith(color: textColor),
+          style: Theme.of(
+            context,
+          ).primaryTextTheme.bodyLarge?.copyWith(color: textColor),
         ),
-        Icon(
-          icon,
-          color: color,
-        )
+        Icon(icon, color: color),
       ].seperatedWith(SizedBox(width: 8)),
     );
   }

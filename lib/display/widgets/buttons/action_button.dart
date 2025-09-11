@@ -17,7 +17,7 @@ class ActionButton extends StatelessWidget {
     this.shape = BoxShape.circle,
     required this.onTap,
   });
-  
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -25,14 +25,8 @@ class ActionButton extends StatelessWidget {
       child: Container(
         height: size,
         width: size,
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          shape: shape
-        ),
-        child: Icon(
-          icon,
-          color: color
-        ),
+        decoration: BoxDecoration(color: backgroundColor, shape: shape),
+        child: Icon(icon, color: color),
       ),
     );
   }

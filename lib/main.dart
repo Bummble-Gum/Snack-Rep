@@ -21,11 +21,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'SnackRep',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueAccent, brightness: Brightness.dark),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blueAccent,
+          brightness: Brightness.dark,
+        ),
       ),
       home: Scaffold(
         bottomNavigationBar: CustomBottomNavBar(
-          items: _buildNavigationItems(context)),
+          items: _buildNavigationItems(context),
+        ),
         body: BlocConsumer<NavigationCubit, NavigationState>(
           bloc: GetIt.I.get<NavigationCubit>(),
           listener: (context, state) {
@@ -40,51 +44,55 @@ class MyApp extends StatelessWidget {
 
             return LoadingPage();
           },
-        )
+        ),
       ),
     );
   }
 
   List<NavigationItem> _buildNavigationItems(BuildContext context) {
     return [
-          NavigationItem(
-            page: Page.home,
-            icon: Icon(Icons.home),
-            label: "Home"
-          ),
-          NavigationItem(
-            page: Page.stats,
-            icon: Icon(Icons.auto_graph_rounded),
-            label: "Stats"
-          ),
-          NavigationItem(
-            page: Page.meals,
-            icon: Icon(Icons.food_bank_outlined),
-            label: "Meals"
-          ),
-          NavigationItem(
-            page: Page.exercises,
-            icon: Icon(Icons.balance_outlined),
-            label: "Exercises"
-          ),
-        ];
+      NavigationItem(page: Page.home, icon: Icon(Icons.home), label: "Home"),
+      NavigationItem(
+        page: Page.stats,
+        icon: Icon(Icons.auto_graph_rounded),
+        label: "Stats",
+      ),
+      NavigationItem(
+        page: Page.meals,
+        icon: Icon(Icons.food_bank_outlined),
+        label: "Meals",
+      ),
+      NavigationItem(
+        page: Page.exercises,
+        icon: Icon(Icons.balance_outlined),
+        label: "Exercises",
+      ),
+    ];
   }
 
   Widget _buildPages(BuildContext context, NavigationLoadedState state) {
     if (state.mainState.page == Page.home) {
-      return Center(child: Text("home", style: TextStyle(color: Colors.blue)));
+      return Center(
+        child: Text("home", style: TextStyle(color: Colors.blue)),
+      );
     }
 
     if (state.mainState.page == Page.stats) {
-      return Center(child: Text("stats", style: TextStyle(color: Colors.blue)));
+      return Center(
+        child: Text("stats", style: TextStyle(color: Colors.blue)),
+      );
     }
 
     if (state.mainState.page == Page.meals) {
-      return Center(child: Text("meals", style: TextStyle(color: Colors.blue)));
+      return Center(
+        child: Text("meals", style: TextStyle(color: Colors.blue)),
+      );
     }
 
     if (state.mainState.page == Page.exercises) {
-      return Center(child: Text("exercise", style: TextStyle(color: Colors.blue)));
+      return Center(
+        child: Text("exercise", style: TextStyle(color: Colors.blue)),
+      );
     }
 
     return LoadingPage();
